@@ -42,7 +42,9 @@ The `Model/Data/loan_train.csv` file is not included in the repo. Expected colum
 ## Training the model
 
 ```bash
-python Model/pipeline.py
+cd Model
+python pipeline.py
+cd ..
 ```
 
 The script:
