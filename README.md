@@ -42,7 +42,9 @@ joblib
 ## Обучение модели
 
 ```bash
-python Model/pipeline.py
+cd Model
+python pipeline.py
+cd ..
 ```
 
 Скрипт:
