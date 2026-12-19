@@ -10,7 +10,7 @@
 ├── Model/
 │   ├── pipeline.py            # обучение и автоматический выбор лучшей модели
 │   ├── loan_pipe.pkl          # обученная модель (создаётся pipeline.py)
-│   └── Data/
+│   └── data/
 │       ├── loan_train.csv     # обучающие данные (не входят в репозиторий)
 │       ├── form_LP001014.json # пример входных данных для /predict
 │       └── form_LP001024.json # пример входных данных для /predict
@@ -37,7 +37,7 @@ joblib
 
 ## Данные
 
-Файл `Model/Data/loan_train.csv` в репозиторий не включён. Ожидаемые колонки: `Loan_ID`, `Gender`, `Married`, `Dependents`, `Education`, `Self_Employed`, `ApplicantIncome`, `CoapplicantIncome`, `LoanAmount`, `Loan_Amount_Term`, `Credit_History`, `Property_Area`, `Loan_Status` (целевая переменная — `Y`/`N`).
+Файл `Model/data/loan_train.csv` в репозиторий не включён. Ожидаемые колонки: `Loan_ID`, `Gender`, `Married`, `Dependents`, `Education`, `Self_Employed`, `ApplicantIncome`, `CoapplicantIncome`, `LoanAmount`, `Loan_Amount_Term`, `Credit_History`, `Property_Area`, `Loan_Status` (целевая переменная — `Y`/`N`).
 
 ## Обучение модели
 
@@ -113,4 +113,4 @@ Swagger-документация: `http://localhost:8000/docs`
 
 - Лучшая модель выбирается автоматически по кросс-валидации на этапе обучения — какая именно модель победила, видно в выводе `pipeline.py` или через эндпоинт `/version1`.
 - `main.py` и `Model/pipeline.py` используют одну и ту же логику препроцессинга через `ColumnTransformer`, поэтому обработка данных при обучении и инференсе идентична.
-- В папке `Model/Data/` лежат готовые примеры входных данных (`form_LP001014.json`, `form_LP001024.json`) — их можно использовать для быстрой проверки эндпоинта `/predict` через Swagger UI или `curl`.
+- В папке `Model/data/` лежат готовые примеры входных данных (`form_LP001014.json`, `form_LP001024.json`) — их можно использовать для быстрой проверки эндпоинта `/predict` через Swagger UI или `curl`.
