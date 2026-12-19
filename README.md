@@ -60,7 +60,7 @@ cd ..
 model: LogisticRegression, acc_mean: 0.XXXX, acc_std: 0.XXXX
 model: RandomForestClassifier, acc_mean: 0.XXXX, acc_std: 0.XXXX
 model: MLPClassifier, acc_mean: 0.XXXX, acc_std: 0.XXXX
-best model: RandomForestClassifier, accuracy: 0.XXXX
+best model: LogisticRegression, accuracy: 0.XXXX
 ```
 
 ## Запуск API
