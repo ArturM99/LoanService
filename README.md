@@ -10,7 +10,7 @@ The service predicts whether a loan application will be approved (`Loan_Status`)
 ├── Model/
 │   ├── pipeline.py            # training and automatic best-model selection
 │   ├── loan_pipe.pkl          # trained model (created by pipeline.py)
-│   └── Data/
+│   └── data/
 │       ├── loan_train.csv     # training data (not included in the repo)
 │       ├── form_LP001014.json # example input data for /predict
 │       └── form_LP001024.json # example input data for /predict
@@ -37,7 +37,7 @@ joblib
 
 ## Data
 
-The `Model/Data/loan_train.csv` file is not included in the repo. Expected columns: `Loan_ID`, `Gender`, `Married`, `Dependents`, `Education`, `Self_Employed`, `ApplicantIncome`, `CoapplicantIncome`, `LoanAmount`, `Loan_Amount_Term`, `Credit_History`, `Property_Area`, `Loan_Status` (target — `Y`/`N`).
+The `Model/data/loan_train.csv` file is not included in the repo. Expected columns: `Loan_ID`, `Gender`, `Married`, `Dependents`, `Education`, `Self_Employed`, `ApplicantIncome`, `CoapplicantIncome`, `LoanAmount`, `Loan_Amount_Term`, `Credit_History`, `Property_Area`, `Loan_Status` (target — `Y`/`N`).
 
 ## Training the model
 
@@ -113,6 +113,6 @@ Swagger docs: `http://localhost:8000/docs`
 
 - The best model is automatically selected via cross-validation during training — which model won can be seen in the `pipeline.py` output or via the `/version1` endpoint.
 - `main.py` and `Model/pipeline.py` use the same preprocessing logic via `ColumnTransformer`, so data handling is identical during training and inference.
-- The `Model/Data/` folder contains ready-made example input files (`form_LP001014.json`, `form_LP001024.json`) that can be used to quickly test the `/predict` endpoint via Swagger UI or `curl`.
+- The `Model/data/` folder contains ready-made example input files (`form_LP001014.json`, `form_LP001024.json`) that can be used to quickly test the `/predict` endpoint via Swagger UI or `curl`.
 ---
 🇷🇺 [Читать на русском](https://github.com/ArturM99/LoanService/tree/RU)
